@@ -40,7 +40,7 @@ export default defineGkdApp({
           actionCd: 300,
           name: '点击[关闭广告]',
           anyMatches: [
-            @[text = "关闭该广告"] < FrameLayout - LinearLayout > [text = "对广告不感兴趣?"][visibleToUser = true],
+            '@[text = "关闭该广告"] < FrameLayout - LinearLayout > [text = "对广告不感兴趣?"][visibleToUser = true]',
             '@[clickable=true][index=1||index=2][visibleToUser=true] <<(3,4,6) [childCount>3][visibleToUser=true] - ImageView[text=null] < LinearLayout[childCount=2&&index=0][top>250]',
           ],
           snapshotUrls: [
