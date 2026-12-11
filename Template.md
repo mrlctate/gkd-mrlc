@@ -2,17 +2,14 @@
 
 ## 声明
 
-**1. 仅供本人学习使用，其他人的任何行为与本人无关。**
-
-**2. 本仓库的订阅链接是本人学习研发，不得以任何形式的转发、发布、传播、以及展示。**
-
+**本仓库的内容是本人学习使用，其他人的任何行为与本人无关。**
 
 ## 订阅
 
-cloudflare源（国内源,推荐使用）
+jsdelivr源（国内源）
 
 ```txt
-https://gkd-mrlc.pages.dev/gkd.json5
+https://cdn.jsdelivr.net/gh/mrlctate/gkd-mrlc@main/dist/gkd.json5
 ```
 
 GitHub源

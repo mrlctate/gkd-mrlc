@@ -19,13 +19,14 @@ export default defineGkdApp({
         {
           key: 0,
           fastQuery: true,
-          actionCd: 800,
+          actionDelay: 500,
           position: {
             left: 'width * 0.9400',
             top: 'width * 0.0393',
           },
           name: '第一段 点击朋友圈广告',
-          matches: '[vid="kbe"][childCount=2][visibleToUser=true]',
+          matches: '[desc$="的头像"||desc$="的頭像"] + [vid="nbz"] > [vid="kbe"][childCount=2][visibleToUser=true]',
+          excludeMatches: '[关闭该广告]',
           snapshotUrls: [
             'https://i.gkd.li/i/13791200',
             'https://i.gkd.li/i/16568338',
@@ -35,11 +36,13 @@ export default defineGkdApp({
         // 第二，三段
         {
           key: 1,
-          actionCd: 500,
-          // forcedTime: 1000,
+          fastQuery: true,
+          actionCd: 300,
           name: '点击[关闭广告]',
-          matches:
+          anyMatches: [
+            @[text = "关闭该广告"] < FrameLayout - LinearLayout > [text = "对广告不感兴趣?"][visibleToUser = true],
             '@[clickable=true][index=1||index=2][visibleToUser=true] <<(3,4,6) [childCount>3][visibleToUser=true] - ImageView[text=null] < LinearLayout[childCount=2&&index=0][top>250]',
+          ],
           snapshotUrls: [
             'https://i.gkd.li/i/13926578', // 第二段
             'https://i.gkd.li/i/15137016', // <<(4)
@@ -216,17 +219,56 @@ export default defineGkdApp({
     },
     {
       key: 8,
-      name: '功能类-自动选中发送原图',
-      desc: '自动选中原图，可手动取消勾选',
+      name: '功能类-自动[选中]发送原图',
+      desc: '自动选中底部中间的发送原图，可手动取消勾选',
+      fastQuery: true,
+      actionMaximum: 1,
+      actionMaximumKey: 1,
+      activityIds: [
+        '.plugin.gallery.ui.AlbumPreviewUI', //A
+        '.plugin.gallery.ui.ImagePreviewUI', //B
+        '.plugin.picker.LocalMediaPickerUI', //C
+        '.plugin.picker.preview.LocalMediaPreviewUI', //D
+      ],
       rules: [
         {
           key: 1,
-          activityIds: '.plugin.gallery.ui.AlbumPreviewUI',
-          action: 'clickCenter',
-          actionDelay: 2000,
           matches:
-            '[vid="kmg"] >2 @[desc^="未选中"][clickable=true][focusable=true][visibleToUser=true] + [text="原图"][visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/16987145', // 未选中
+            '@[clickable=true][desc^="未选中" || desc^="未選定" || desc^="Unselected"] + [text="原图" || text="原圖" || text="Full Image"][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/16987145', //A [desc^="未选中"] + [text="原图"]
+            'https://i.gkd.li/i/16987144', //B [desc^="未选中"] + [text="原图"]
+          ],
+          excludeSnapshotUrls: [
+            'https://i.gkd.li/i/16987147', //A [desc^="已选中"]
+            'https://i.gkd.li/i/27852606', //A [desc^="Selected"]
+          ],
+        },
+        {
+          key: 2,
+          matches:
+            '@[clickable=true] > [checkable=true][checked=false] + [text="原图" || text="原圖" || text="Full Image"][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/32857934', //C [text="原图"]
+            'https://i.gkd.li/i/33297749', //D [text="原图"]
+          ],
+          exampleUrls: [
+            'https://e.gkd.li/150dd5c1-6425-4d36-b4a2-b42a9f27c40c',
+            'https://e.gkd.li/d46da56a-5382-4714-bcfd-89856f9aa309',
+          ],
+        },
+        {
+          key: 3, //兜底,无快查
+          matches:
+            '[clickable=true][desc^="未选中" || desc^="未選定" || desc^="Unselected"][!(desc*="选择")][text=null]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/27852612', //A [desc^="Unselected"]
+            'https://i.gkd.li/i/19625049', //A [desc^="未选中"]
+          ],
+          excludeSnapshotUrls: [
+            'https://i.gkd.li/i/16987141', //B 用 [text=null] 排除误触
+            'https://i.gkd.li/i/29746331', //B 用 [!(desc*="选择")] 排除误触
+          ],
         },
       ],
     },
